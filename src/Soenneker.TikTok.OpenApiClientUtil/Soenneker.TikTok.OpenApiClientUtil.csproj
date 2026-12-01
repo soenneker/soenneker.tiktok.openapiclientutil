@@ -45,8 +45,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.63" />
-        <PackageReference Include="Soenneker.TikTok.HttpClients" Version="11.0.58" />
-        <PackageReference Include="Soenneker.TikTok.OpenApiClient" Version="11.0.70" />
+        <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.64" />
+        <PackageReference Include="Soenneker.TikTok.HttpClients" Version="11.0.60" />
+        <PackageReference Include="Soenneker.TikTok.OpenApiClient" Version="11.0.71" />
     </ItemGroup>
 </Project>
