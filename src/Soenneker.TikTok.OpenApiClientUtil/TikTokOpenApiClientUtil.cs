@@ -21,13 +21,14 @@ public sealed class TikTokOpenApiClientUtil : ITikTokOpenApiClientUtil
 
     public TikTokOpenApiClientUtil(ITikTokOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<TikTokOpenApiClient>(async token =>
+        _client = new AsyncSingleton<TikTokOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((ITikTokOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("TikTok:AccessToken");
-            string authHeaderName = configuration["TikTok:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = configuration["TikTok:AuthHeaderValueTemplate"] ?? "Bearer {token}";
+            var apiKey = config.GetStringStrict("TikTok:AccessToken");
+            string authHeaderName = config["TikTok:AuthHeaderName"] ?? "Authorization";
+            string authHeaderValueTemplate = config["TikTok:AuthHeaderValueTemplate"] ?? "Bearer {token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
