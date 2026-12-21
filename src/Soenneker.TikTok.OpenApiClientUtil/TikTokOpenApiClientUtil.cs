@@ -28,8 +28,8 @@ public sealed class TikTokOpenApiClientUtil : ITikTokOpenApiClientUtil
 
             var apiKey = config.GetStringStrict("TikTok:AccessToken");
             string authHeaderName = config["TikTok:AuthHeaderName"] ?? "Authorization";
-            string authHeaderValueTemplate = config["TikTok:AuthHeaderValueTemplate"] ?? "Bearer {token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["TikTok:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? "Bearer " + apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var requestAdapter = new HttpClientRequestAdapter(new GenericAuthenticationProvider(headerName: authHeaderName, headerValue: authHeaderValue),
                 httpClient: httpClient);
